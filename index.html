@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Store | متجر أبل</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root { --apple-blue: #0071e3; --apple-gray: #f5f5f7; }
+        body { font-family: 'Tajawal', sans-serif; background-color: var(--apple-gray); margin: 0; color: #1d1d1f; }
+        
+        /* Navigation */
+        nav { background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); padding: 15px; text-align: center; position: sticky; top: 0; z-index: 1000; }
+        nav a { color: white; text-decoration: none; font-weight: 500; font-size: 18px; }
+
+        /* Hero Section */
+        .hero { text-align: center; padding: 60px 20px; background: white; }
+        .hero h1 { font-size: 48px; margin: 0; }
+        .hero p { font-size: 20px; color: #86868b; }
+
+        /* Products Grid */
+        .container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 40px; max-width: 1200px; margin: auto; }
+        .card { background: white; border-radius: 20px; padding: 30px; text-align: center; transition: 0.4s; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .card:hover { transform: scale(1.03); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .card img { width: 100%; max-height: 250px; object-fit: contain; margin-bottom: 20px; }
+        .card h3 { font-size: 24px; margin: 10px 0; }
+        .card .price { font-size: 20px; color: #1d1d1f; font-weight: 700; margin: 10px 0; }
+        .card .desc { font-size: 14px; color: #6e6e73; line-height: 1.6; height: 50px; }
+        .btn-buy { background: var(--apple-blue); color: white; border: none; padding: 12px 30px; border-radius: 25px; cursor: pointer; font-size: 16px; font-weight: 500; width: 100%; margin-top: 15px; }
+
+        /* Order Modal */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 2000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 40px; border-radius: 25px; width: 90%; max-width: 450px; position: relative; }
+        .modal-content h2 { margin-top: 0; }
+        input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #d2d2d7; border-radius: 10px; font-family: 'Tajawal'; box-sizing: border-box; }
+        .btn-send { background: #000; color: white; border: none; padding: 15px; border-radius: 10px; width: 100%; cursor: pointer; font-size: 18px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<nav><a href="#">iStore - متجر أبل الرسمي</a></nav>
+
+<section class="hero">
+    <h1>iPhone 16 Pro</h1>
+    <p>قمة التطور، بين يديك الآن.</p>
+</section>
+
+<div class="container">
+    <!-- iPhone 16 -->
+    <div class="card">
+        <img src="https://vsa.com.sa" alt="iPhone 16">
+        <h3>iPhone 16 Pro</h3>
+        <p class="desc">أقوى معالج في هاتف ذكي وتصميم تيتانيوم مذهل.</p>
+        <p class="price">$1,099</p>
+        <button class="btn-buy" onclick="openOrder('iPhone 16 Pro', '$1,099')">شراء الآن</button>
+    </div>
+
+    <!-- Apple Watch S10 -->
+    <div class="card">
+        <img src="https://store.storeimages.cdn-apple.com" alt="Watch S10">
+        <h3>Apple Watch Series 10</h3>
+        <p class="desc">شاشة OLED هي الأكبر والأكثر وضوحاً على الإطلاق.</p>
+        <p class="price">$399</p>
+        <button class="btn-buy" onclick="openOrder('Apple Watch S10', '$399')">شراء الآن</button>
+    </div>
+
+    <!-- AirPods Pro -->
+    <div class="card">
+        <img src="https://www.apple.com" alt="AirPods Pro">
+        <h3>AirPods Pro 2</h3>
+        <p class="desc">إلغاء ضجيج أنشط مرتين وصوت مكاني مخصص.</p>
+        <p class="price">$249</p>
+        <button class="btn-buy" onclick="openOrder('AirPods Pro 2', '$249')">شراء الآن</button>
+    </div>
+</div>
+
+<!-- Modal Form -->
+<div id="orderModal" class="modal">
+    <div class="modal-content">
+        <h2 id="productTitle">تأكيد الطلب</h2>
+        <!-- استبدل الرابط أدناه بالرابط الذي ستحصل عليه من Formspree -->
+        <form action="https://formspree.io" method="POST">
+            <input type="hidden" name="المنتج" id="hiddenProduct">
+            <input type="text" name="الاسم" placeholder="اسمك الكامل" required>
+            <input type="tel" name="الهاتف" placeholder="رقم الهاتف" required>
+            <input type="text" name="العنوان" placeholder="عنوان التوصيل" required>
+            <button type="submit" class="btn-send">تأكيد الطلب عبر الإيميل</button>
+            <button type="button" onclick="closeOrder()" style="background:none; color:red; border:none; margin-top:10px; cursor:pointer;">إلغاء</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function openOrder(name, price) {
+        document.getElementById('productTitle').innerText = "طلب " + name;
+        document.getElementById('hiddenProduct').value = name + " (" + price + ")";
+        document.getElementById('orderModal').style.display = 'flex';
+    }
+    function closeOrder() {
+        document.getElementById('orderModal').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
